@@ -1,0 +1,25 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('users', function (Blueprint $table) {
+            $table->enum('rol', ['admin', 'operaciones', 'contabilidad', 'conductor'])->default('conductor');
+            $table->foreignId('conductor_id')->nullable()->constrained('conductors')->onDelete('set null');
+            $table->boolean('activo')->default(true);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropForeign(['conductor_id']);
+            $table->dropColumn(['rol', 'conductor_id', 'activo']);
+        });
+    }
+};
